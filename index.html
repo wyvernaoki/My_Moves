@@ -1,944 +1,113 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>for you, jo</title>
-    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Montserrat:wght@300;500;700&family=Great+Vibes&display=swap" rel="stylesheet">
-    
-    <style>
-        :root {
-            --main-blue: #0056b3;
-            --main-yellow: #ffde59;
-            --soft-blue: #e3f2fd;
-            --white: #ffffff;
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            background-color: var(--soft-blue);
-            font-family: 'Montserrat', sans-serif;
-                        margin: 0;
-            padding: 0;
-            color: #333;
-            line-height: 1.6;
-            position: relative;
-            overflow-x: hidden;
-            cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32"><text x="0" y="24" font-size="24">🌷</text></svg>') 16 16, auto;
-        }
-
-            color: #333;
-            line-height: 1.6;
-            position: relative;
-            overflow-x: hidden;
-        }
-
-        .stars {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: 0;
-        }
-
-        .star {
-            position: absolute;
-            width: 2px;
-            height: 2px;
-            background: white;
-            border-radius: 50%;
-            animation: twinkle 3s infinite;
-        }
-
-        @keyframes twinkle {
-            0%, 100% { opacity: 0.3; }
-            50% { opacity: 1; }
-        }
-
-        .bouquet-background {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: 1;
-            opacity: 0.2;
-        }
-
-        .background-flower {
-            position: absolute;
-            font-size: 3em;
-            animation: float-flower 8s infinite ease-in-out;
-        }
-
-        @keyframes float-flower {
-            0%, 100% {
-                transform: translateY(0px) translateX(0px) rotate(0deg);
-                opacity: 0.2;
-            }
-            50% {
-                transform: translateY(-30px) translateX(20px) rotate(180deg);
-                opacity: 0.35;
-            }
-        }
-
-        .envelope-container {
-            position: fixed;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            z-index: 100;
-            cursor: pointer;
-            animation: float 3s ease-in-out infinite;
-            transition: opacity 0.5s ease;
-        }
-
-        .envelope-container.hidden {
-            opacity: 0;
-            pointer-events: none;
-        }
-
-        @keyframes float {
-            0%, 100% { transform: translate(-50%, -50%) translateY(0px); }
-            50% { transform: translate(-50%, -50%) translateY(-20px); }
-        }
-
-        .envelope {
-            width: 300px;
-            height: 200px;
-            background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
-            border-radius: 10px;
-            box-shadow: 0 15px 45px rgba(0, 0, 0, 0.4);
-            position: relative;
-            overflow: hidden;
-            cursor: pointer;
-        }
-
-        .envelope::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 50%;
-            background: linear-gradient(135deg, #fcd34d 0%, #fbbf24 100%);
-            clip-path: polygon(0 0, 50% 100%, 100% 0);
-            transition: all 0.8s ease;
-            z-index: 2;
-            transform-origin: top center;
-        }
-
-        .envelope.opened::before {
-            transform: rotateX(180deg);
-            bottom: 100%;
-        }
-
-        .envelope-content {
-            position: absolute;
-            width: 100%;
-            height: 100%;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            font-size: 2em;
-            color: white;
-            font-weight: bold;
-            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
-            z-index: 1;
-        }
-
-        .envelope-emoji {
-            font-size: 3em;
-            margin-bottom: 10px;
-        }
-
-        .open-hint {
-            font-size: 0.9em;
-            color: rgba(255, 255, 255, 0.9);
-            animation: pulse 2s infinite;
-            margin-top: 10px;
-        }
-
-        @keyframes pulse {
-            0%, 100% { opacity: 0.7; }
-            50% { opacity: 1; }
-        }
-
-        .letter {
-            position: absolute;
-            width: 280px;
-            height: 180px;
-            background: white;
-            border-radius: 5px;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%) scale(0.95) translateY(30px);
-            opacity: 0;
-            z-index: 0;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
-            pointer-events: none;
-        }
-
-        .envelope.opened .letter {
-            animation: letterRise 0.8s ease-out forwards;
-        }
-
-        @keyframes letterRise {
-            0% {
-                opacity: 0;
-                transform: translate(-50%, -50%) scale(0.95) translateY(30px);
-            }
-            100% {
-                opacity: 1;
-                transform: translate(-50%, -50%) scale(1) translateY(-100px);
-            }
-        }
-
-        .flowers-container {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: 50;
-            opacity: 0;
-            transition: opacity 0.5s ease;
-        }
-
-        .flowers-container.show {
-            opacity: 1;
-        }
-
-        .flower {
-            position: absolute;
-            font-size: 2em;
-            animation: fallDown 3s ease-in forwards;
-            text-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
-        }
-
-        @keyframes fallDown {
-            0% {
-                opacity: 1;
-                transform: translateY(-100px) rotate(0deg) scale(1);
-            }
-            50% {
-                opacity: 1;
-            }
-            100% {
-                opacity: 0;
-                transform: translateY(100vh) rotate(360deg) scale(0.5);
-            }
-        }
-
-        .burst-flower {
-            position: fixed;
-            font-size: 2.5em;
-            pointer-events: none;
-            animation: burstExplode 2s ease-out forwards;
-            z-index: 60;
-        }
-
-        @keyframes burstExplode {
-            0% {
-                opacity: 1;
-                transform: translate(0, 0) scale(1) rotate(0deg);
-            }
-            100% {
-                opacity: 0;
-                transform: translate(var(--tx), var(--ty)) scale(0.2) rotate(360deg);
-            }
-        }
-
-        .container {
-            max-width: 900px;
-            margin: 0 auto;
-            padding: 20px;
-            opacity: 0;
-            transition: opacity 0.5s ease;
-            pointer-events: none;
-            position: relative;
-            z-index: 10;
-        }
-
-        .container.show {
-            opacity: 1;
-            pointer-events: auto;
-        }
-
-        header {
-            text-align: center;
-            padding: 60px 20px;
-        }
-
-        h1 {
-            color: var(--main-blue);
-            font-size: 2.5rem;
-            margin-bottom: 10px;
-        }
-
-        .bouquet-section {
-            background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(251, 191, 36, 0.15));
-            border: 3px solid var(--main-yellow);
-            border-radius: 30px;
-            padding: 40px;
-            text-align: center;
-            margin: 40px 0;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-        }
-
-        .bouquet-section h2 {
-            color: var(--main-blue);
-            font-size: 2em;
-            margin-bottom: 30px;
-            text-shadow: 1px 1px 2px rgba(251, 191, 36, 0.5);
-        }
-
-        .bouquet-container {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 20px;
-            flex-wrap: wrap;
-            margin-bottom: 20px;
-        }
-
-        .bouquet {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 10px;
-            padding: 20px;
-            background: rgba(255, 255, 255, 0.8);
-            border-radius: 15px;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-            animation: floatBouquet 3s ease-in-out infinite;
-        }
-
-        .bouquet:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 10px 25px rgba(251, 191, 36, 0.4);
-        }
-
-        @keyframes floatBouquet {
-            0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-15px); }
-        }
-
-        .bouquet-flowers {
-            font-size: 3em;
-            display: flex;
-            gap: 5px;
-            justify-content: center;
-            animation: bloomFlower 2s ease-in-out infinite;
-        }
-
-        @keyframes bloomFlower {
-            0%, 100% { transform: scale(1) rotate(0deg); }
-            50% { transform: scale(1.1) rotate(5deg); }
-        }
-
-        .bouquet-label {
-            font-weight: bold;
-            color: var(--main-blue);
-            font-size: 1.1em;
-        }
-
-        .bouquet-description {
-            font-size: 0.9em;
-            color: #666;
-            font-style: italic;
-        }
-
-        .card {
-            background: var(--white);
-            border: 3px solid var(--main-yellow);
-            border-radius: 25px;
-            padding: 35px;
-            margin-bottom: 40px;
-            box-shadow: 10px 10px 0px var(--main-blue);
-        }
-
-        .card-title {
-            font-size: 1.5rem;
-            color: var(--main-blue);
-            border-bottom: 2px solid var(--soft-blue);
-            margin-bottom: 15px;
-            font-weight: 700;
-        }
-
-        .date-text {
-            font-size: 0.8rem;
-            color: #888;
-            text-transform: uppercase;
-        }
-
-        .signature-text {
-            font-family: 'Dancing Script', cursive;
-            font-size: 1.6rem;
-            color: #2c3e50;
-            white-space: pre-line;
-        }
-
-        .dreams-section {
-            background: var(--main-blue);
-            color: var(--main-yellow);
-            border-radius: 30px;
-            padding: 40px;
-            text-align: center;
-            margin: 50px 0;
-        }
-
-        .dream-grid {
-            display: flex;
-            justify-content: space-around;
-            flex-wrap: wrap;
-            margin-top: 20px;
-        }
-
-        .dream-item {
-            margin: 15px;
-            flex: 1;
-            min-width: 150px;
-        }
-
-        .dream-icon {
-            font-size: 2rem;
-            display: block;
-        }
-
-        .song-card {
-            border-left: 10px solid var(--main-yellow);
-        }
-
-        .song-list {
-            list-style: none;
-            padding: 0;
-            display: flex;
-            flex-direction: column;
-            gap: 18px;
-        }
-
-        .song-item {
-            padding: 15px;
-            border-radius: 12px;
-            background: linear-gradient(135deg, #0f172a, #1e3a8a, #fbbf24);
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-            color: white;
-            transition: 0.4s ease;
-            box-shadow: 0 0 18px rgba(251, 191, 36, 0.35);
-            animation: glowPulse 3s infinite alternate;
-        }
-
-        .song-item:hover {
-            transform: translateY(-8px) scale(1.02);
-            box-shadow: 0 0 30px rgba(59, 130, 246, 0.6);
-        }
-
-        .song-num {
-            color: #fcd34d;
-            font-weight: bold;
-            font-size: 1.2em;
-        }
-
-        .song-info {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 10px;
-        }
-
-        .song-item iframe {
-            width: 100%;
-            height: 80px;
-            border: none;
-            border-radius: 10px;
-        }
-
-        @keyframes glowPulse {
-            from {
-                box-shadow: 0 0 12px rgba(251, 191, 36, 0.25);
-            }
-            to {
-                box-shadow: 0 0 28px rgba(59, 130, 246, 0.55);
-            }
-        }
-
-        .closing {
-            text-align: center;
-            padding: 60px 20px;
-            font-size: 1.2rem;
-        }
-
-        .always-here {
-            font-family: 'Great Vibes', cursive;
-            font-size: 3rem;
-            color: var(--main-blue);
-            margin: 20px 0;
-        }
-
-        @media (max-width: 768px) {
-            .song-item {
-                flex-direction: column;
-            }
-            .song-info {
-                flex-direction: column;
-                align-items: flex-start;
-            }
-            .bouquet-container {
-                flex-direction: column;
-            }
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#e3f2fd">
+  <title>For You, Jo 💙</title>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Montserrat:wght@300;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--blue:#0754a0;--yellow:#ffde59;--soft:#eaf5ff;--ink:#243449;--white:#fff}
+    *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:95px}body{margin:0;background:var(--soft);color:var(--ink);font:16px/1.7 Montserrat,Arial,sans-serif}
+    .topbar{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.96);box-shadow:0 3px 16px #16395b20;border-bottom:3px solid var(--yellow)}
+    .nav-wrap{max-width:1050px;margin:auto;padding:12px 20px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}.brand{font-weight:700;color:var(--blue);text-decoration:none;font-size:1.15rem;white-space:nowrap}.nav-links{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.nav-links a{color:var(--blue);text-decoration:none;font-weight:700;padding:7px 12px;border-radius:20px}.nav-links a:hover,.nav-links a:focus{background:var(--soft)}
+    .search{margin-left:auto;display:flex;gap:6px;min-width:min(100%,260px)}.search input{width:100%;padding:10px 13px;border:1px solid #b7cde0;border-radius:22px;font:inherit}.search button,.button{border:0;border-radius:22px;background:var(--blue);color:white;padding:10px 16px;font:inherit;font-weight:700;cursor:pointer}.search button:hover,.button:hover{background:#063b70}
+    main{max-width:900px;margin:auto;padding:22px 20px 60px}.hero{text-align:center;padding:56px 18px 34px}.hero h1{font-size:clamp(2rem,6vw,3rem);color:var(--blue);margin:0 0 8px}.hero p{margin:0;color:#586b7c}.section-title{text-align:center;color:var(--blue);margin:46px 0 20px}.card{background:var(--white);border:2px solid var(--yellow);border-radius:20px;padding:26px;margin:18px 0;box-shadow:7px 7px 0 #0754a018}.card h3{margin:5px 0 12px;color:var(--blue)}.meta{font-size:.82rem;color:#687b8d;text-transform:uppercase;letter-spacing:.04em}.poem-text,.letter-text{white-space:pre-line}.poem-text{font:1.2rem/1.8 'Dancing Script',cursive}.song-list{list-style:none;padding:0;display:grid;gap:12px}.song-list li{background:#f5f9ff;border-left:5px solid var(--yellow);border-radius:10px;padding:14px}.song-list iframe{display:block;width:100%;height:80px;border:0;border-radius:9px;margin-top:8px}
+    #comments{background:#fff;border-radius:20px;padding:26px;border:2px solid var(--yellow);margin-top:42px}.comment-note{font-size:.9rem;color:#66798b}.comment-form{display:grid;gap:10px}.comment-form input,.comment-form textarea{padding:12px;border:1px solid #b7cde0;border-radius:10px;font:inherit}.comment-form textarea{min-height:110px;resize:vertical}.comment{border-top:1px solid #e4edf5;padding:13px 0}.comment strong{color:var(--blue)}.empty{text-align:center;color:#687b8d;padding:15px}.hidden{display:none!important}.closing{text-align:center;padding:40px 10px}.closing strong{font:2.5rem 'Dancing Script',cursive;color:var(--blue)}
+    @media(max-width:650px){.nav-wrap{gap:7px}.search{order:3;flex-basis:100%;margin-left:0}.nav-links{gap:0}.nav-links a{padding:7px 9px}.card,#comments{padding:20px}}
+  </style>
 </head>
 <body>
-
-    <div class="stars" id="starsContainer"></div>
-    <div class="bouquet-background" id="bouquetBackground"></div>
-
-    <div class="envelope-container" id="envelopeContainer">
-        <div class="envelope" id="envelope">
-            <div class="envelope-content">
-                <div class="envelope-emoji">💌</div>
-                <div class="open-hint">Click to Open</div>
-            </div>
-            <div class="letter"></div>
-        </div>
-    </div>
-
-    <div class="flowers-container" id="flowersContainer"></div>
-
-    <div class="container" id="container">
-        <header>
-            <h1>💙 How I started my moves 💛</h1>
-            <p>Written with all my heart</p>
-        </header>
-
-        <div class="bouquet-section">
-            <h2>🌸 A Flowers Just For You 🌸</h2>
-            <p style="color: #666; margin-bottom: 25px; font-style: italic;">Two flowers blooming together, just like us</p>
-            <div class="bouquet-container">
-                <div class="bouquet">
-                    <div class="bouquet-flowers">🌷</div>
-                    <div class="bouquet-label">Tulips</div>
-                    <div class="bouquet-description">Symbol of Perfect Love</div>
-                </div>
-                <div style="font-size: 2em; color: var(--main-yellow); align-self: center;">💝</div>
-                <div class="bouquet">
-                    <div class="bouquet-flowers">🌹</div>
-                    <div class="bouquet-label">Lilies/Rose</div>
-                    <div class="bouquet-description">Symbol of Beauty & Devotion</div>
-                </div>
-            </div>
-        </div>
-
-        <div class="card">
-            <div class="date-text">Poem #1</div>
-            <div class="card-title">Sa Isang Dalagang Hinahangaan </div>
-            <div class="signature-text">
-Sa silong ng buwan, sa ilaw ng tala, 
+  <nav class="topbar" aria-label="Main navigation"><div class="nav-wrap">
+    <a class="brand" href="#home">💙 For You, Jo 💛</a>
+    <div class="nav-links"><a href="#poems">Poems</a><a href="#letters">Letters</a><a href="#songs">Songs</a><a href="#comments">Comments</a></div>
+    <form class="search" id="searchForm" role="search"><label class="hidden" for="letterSearch">Search letters</label><input id="letterSearch" type="search" placeholder="Search words in letters…" autocomplete="off"><button type="submit">Search</button></form>
+  </div></nav>
+  <main id="home">
+    <header class="hero"><h1>💙 How I started my moves 💛</h1><p>Written with all my heart</p></header>
+    <section id="poems" aria-labelledby="poems-heading"><h2 class="section-title" id="poems-heading">🌷 Poems</h2>
+      <article class="card"><div class="meta">Poem #1</div><h3>Sa Isang Dalagang Hinahangaan</h3><div class="poem-text">Sa silong ng buwan, sa ilaw ng tala,
 May isang diwata, marilag, payapa.
- Himbing ng hangin sa kanyang pisngi, 
-Ay tila himig ng awit na hinihili. 
+Himbing ng hangin sa kanyang pisngi,
+Ay tila himig ng awit na hinihili.
 
-Ang kanyang mukha ay parang guhit maestro.
- Na hindi mo maikukumpara kahit kanino.
-
- Ang kanyang ngiti'y parang umaga, 
-Bumibigkas ng awit, puno ng hiwaga. 
-Isang sandali sa kanyang piling, 
+Ang kanyang mukha ay parang guhit maestro,
+Na hindi mo maikukumpara kahit kanino.
+Ang kanyang ngiti'y parang umaga,
+Bumibigkas ng awit, puno ng hiwaga.
+Isang sandali sa kanyang piling,
 Ay langit na walang hanggang ningning.
 
-Ang kanyang mataʼy nakakapangakit, 
-Na tila isang anghel na nagmula sa langit.
-
-            </div>
-        </div>
-
-        <div class="card">
-            <div class="date-text">Poem #2</div>
-            <div class="card-title">Kung paano kita nakikita </div>
-            <div class="signature-text">
-Karing sablang aslag a manibat banua,
-Ika ing matang maki-lagablab a tula. 
-King aslag ning aldo, <br>ika ing kakung sala.
-King yatu at banua, <br>ala nang aliwa. 
-Kaluguran daka, makamale ku keka, 
-alas-as ning pibata, sinta a sapak tula. 
-O malagung sinta, kaladua ku malsinta, 
+Ang kanyang mata’y nakakapangakit,
+Na tila isang anghel na nagmula sa langit.</div></article>
+      <article class="card"><div class="meta">Poem #2</div><h3>Kung paano kita nakikita</h3><div class="poem-text">Karing sablang aslag a manibat banua,
+Ika ing matang maki-lagablab a tula.
+King aslag ning aldo, ika ing kakung sala.
+King yatu at banua, ala nang aliwa.
+Kaluguran daka, makamale ku keka,
+Alas-as ning pibata, sinta a sapak tula.
+O malagung sinta, kaladua ku malsinta,
 Anggang kapilan man, ika ing kakung tula.
-Era ka pabalian king ninu mang aliwa,
-Uling king pusu ku, ika mung tunggal sinta. 
 
 E ya dapat nuan, e ya dapat kalingwan,
-Uling iti ing kaladua ning kekatamung indung ibatan. 
-Ika ing sinta king kapilan man, 
+Uling iti ing kaladua ning kekatamung indung ibatan.
+Ika ing sinta king kapilan man,
 Ika ing mamaslag king kakung kanuan.
-Ika ing lugud a kakung panayan, 
-Ika ing kapayapan king kapilan man. 
-
 
 Ika ing tibuk ning kakung pusu,
 Ing aslag a sisilo king kakung salu.
-Ika ing maningning a sulsulu, 
+Ika ing maningning a sulsulu,
 Ing lumu ibat king nuang Ginu.
-Ika ing mamye tula king pusu ku, 
-Ika ing pangarap ning biye ku. 
-
-            </div>
-        </div>
-
-        <div class="dreams-section">
-            <h2>Your Dreams, My Inspiration 🌟</h2>
-            <div class="dream-grid">
-                <div class="dream-item"><span class="dream-icon">🦅</span><b>Eagle Scout</b><br>Honor & Courage</div>
-                <div class="dream-item"><span class="dream-icon">✈️</span><b>Flight Attendant</b><br>High Dreams</div>
-                <div class="dream-item"><span class="dream-icon">👑</span><b>Model</b><br>Shining Bright</div>
-            </div>
-        </div>
-
-        <div class="card">
-            <div class="date-text">Letter #1 - November 7, 2024 9:58:52 AM PHT</div>
-            <div class="card-title">My first letter I sent in Sendthesong</div>
-            <div class="signature-text">
-                Hello Ganda, just want to say na you're so pretty and take a rest po! Sana no more hairfall.💐
-          </div>
-        </div>
-
-        <div class="card">
-            <div class="date-text">Letter #2 - November 13, 2024 6:04:36 PM PHT</div>
-            <div class="card-title">My Second letter I sent in Sendthesong</div>
-            <div class="signature-text">
-            idk kung nakilala mo na 'ko sa arrowmance na una kong sinubmit here but I just want to say na pagaling ka if ever man na may results na yung check-up mo basta always take yourself.Always remember na you're so beautiful at sana makalipad ka! Fly high future Eagle Scout!💐🫡💘
-          </div>
-        </div>
-
-        <div class="card">
-            <div class="date-text">Letter #3 - December 31, 2024 10:05:25 PM PHT</div>
-            <div class="card-title">My New Year Greet letter I sent in Sendthesong</div>
-            <div class="signature-text">
-          Hi, Happy New year, Ganda, I hope you are doing well this year and I'm praying for your health specially to your hair na alam kong naglalagas. Hope you enjoy the 2025. Fly high future Eagle Scout!💐🫡💘
-   
-          </div>
-        </div>
-
-        <div class="card">
-            <div class="date-text">Letter #4 - January 18, 2025 10:02:17 PM PHT</div>
-            <div class="card-title">My First letter I sent in Sendthesong 2025</div>
-            <div class="signature-text">
-           Hi, Future Eagle Scout! I hope you heal from your current situation and I'll pray na mag Eagle ka. I know you know who I am(sana kase puro rob deniel notes ko)I'm not just liking you but it's I LIKE YOU. I hope you doing well talaga lalo na acads magmomoving up ka dapat may honors ah(wow mala parents) if you feel uncomfty with it just tell me eheh. Again, Good luck sayo Nhamy! Future Eagle scout! 🦅😊💘💐
-          </div>
-        </div>
-
-        <div class="card">
-            <div class="date-text">Letter #5 -  January 19, 2025 8:53:54 PM PHT</div>
-            <div class="card-title">My Second letter I sent in Sendthesong 2025</div>
-            <div class="signature-text">
-          Hi, how are you? I hope you are doing well rn. If you have a problem and gusto mong magopen you can chat me anytime. I know you know who I am. I'm always here for you. I hope mag eagle ka! Padayon, future Eagle Scout & FA(diko sure ahh)! 🦅💐😊✈️
-
-          </div>
-        </div>
-
-        <div class="card">
-            <div class="date-text">Letter #6 -  January 25, 2025 10:25:25 PM PHT</div>
-            <div class="card-title">My Third letter I sent in Sendthesong 2025 </div>
-            <div class="signature-text">
-           Hi, Malagu, I know you're struggling rn I just wanted to say na huwag ka masyadong pastress and always remember na I'm always here for you. Just keep going pabayaan mo lang yung monggol(basher) and since kilala mo na rin ako I'll just keep doing this kahit anong mangyari.(nahiya tuloy ako) have a nice night Future Eagle and FA!✈️🦅💐
-          </div>
-        </div>
-
-        <div class="card">
-            <div class="date-text">Letter #7 - January 25, 2025 11:18:22 PM PHT</div>
-            <div class="card-title">My Fourth letter I sent in Sendthesong 2025</div>
-            <div class="signature-text">
-             Hi, Future Eagle & FA, ingat ka r'yan lalo na lumalala na kaso ng mga nrr4pe this year. I'm still praying for your safety & health.✈️🦅💘   
-          </div>
-        </div>
-
-        <div class="card">
-            <div class="date-text">Letter #8 - January 27, 2025 6:23:10 PM PHT</div>
-            <div class="card-title">I'm asking a pic for an edit but sadly di natuloy</div>
-            <div class="signature-text">
-                Hi, malagu! Send pic para makapagedit ako😊 #MasipagMagEditBastaIkaw(lahat basta ikaw)
-          </div>
-        </div>
-
-        <div class="card">
-            <div class="date-text">Letter #9 -  January 28, 2025 6:53:29 PM PHT</div>
-            <div class="card-title">My fifth letter I sent in Sendthesong</div>
-            <div class="signature-text">
-                Hi Nhamy, how's your day? Ik na you've been struggling but I'm here for you. You can chat me or call me.😊✈️🦅💐
-          </div>
-        </div>
-        
-        <div class="card">
-            <div class="date-text">Letter #10 - January 28, 2025 11:22:26 PM PHT</div>
-            <div class="card-title">My sixth letter I sent in Sendthesong</div>
-            <div class="signature-text">
-                if you have problems we can talk about it. You're the only one na nakikita ko na mala guhit maestro ang angking ganda at maka mala anghel na mga mata. Padayon Future Eagle Scout & FA! ✈️🦅💐
-          </div>
-        </div>
-
-        <div class="card">
-            <div class="date-text">Letter #11 - January 29, 2025 4:16:12 PM PHT</div>
-            <div class="card-title">My seventh letter I sent in Sendthesong</div>
-            <div class="signature-text">
-                Hello, I saw your notes, is there anything wrong ba? Eheh we can talk about it naman. I know you're not gonna reply my chats that why I'm still using this.
-          </div>
-        </div>
-
-        <div class="card">
-            <div class="date-text">Letter #12 - February 2, 2025 11:19:23 AM PHT</div>
-            <div class="card-title">My eighth letter I sent in Sendthesong</div>
-            <div class="signature-text">
-                Hi, how r u? 
-          </div>
-        </div>
-
-        <div class="card">
-            <div class="date-text">Letter #13 - February 7, 2025 11:04:13 PM PHT</div>
-            <div class="card-title">My ninth letter I sent in Sendthesong</div>
-            <div class="signature-text">
-                gaya nga ng sabi ko hindi ko titigilan `to kahit na kilala mo na `ko. How's your day? Just a little reminder na you're so gorgeous. I'm always here for you and I'm so happy na nakikita ko mukha mo every single day na umaayos na hair mo. may God bless you, future Eagle & FA! 💘🦅✈️
-          </div>
-        </div>
-<div class="card">
-            <div class="date-text">Letter #13 - February 7, 2025 at 11:18:02 PM PHT</div>
-            <div class="card-title"> first poem that I made and sent it in Sendthesong</div>
-            <div class="signature-text">
-Sa Isang Dalagang Hinahangaan Sa silong ng buwan, sa ilaw ng tala, May isang diwata, marilag, payapa. Himbing ng hangin sa kanyang pisngi, Ay tila himig ng awit na hinihili. Ang kanyang mukha ay parang guhit maestro. Na hindi mo maikukumpara kahit kanino. Ang kanyang mata’y bituing kumikislap, Nagkukubli ng lihim sa matang matapat. Ang kanyang ngiti’y parang umaga, Bumibigkas ng awit, puno ng hiwaga. Isang sandali sa kanyang piling, Ay langit na walang hanggang ningning. May mga mata siya na nakakapang-akit na parang sa anghel na nagmula sa langit. 💘💐🦅✈️               
-          </div>
-        </div>
-        <div class="card">
-        <div class="date-text">Letter #13 - September 25, 2025 at 5:53:06 PM  PHT</div>
-            <div class="card-title"> birthday mesage that sent it in Sendthesong</div>
-            <div class="signature-text">
-Hi, happy happy birthday! Nakalimutan ko actually I thought Nov pa kase bandang Nov tayo nagkaconvo which is about your hair health and yun nga, I hope you have a great day rn and may God bless you in your everyday life, I don't do anything rn like messaging you `cause Ik maiistorbo ka lang. That's it I just wanna greet you today. Again, Happy birthday Ms. Gorgeous!! 🎉💐 ⚜️ see ya sa apr:) ⚜️
-
-          </div>
-        </div>
-        <div class="card">
-    <div class="date-text">Letter #13 - October 2, 2025 at 9:35:35 AM PHT</div>
-            <div class="card-title"> revised first poem that I made and sent it in Sendthesong</div>
-            <div class="signature-text">
-                Revised 🫡 Sa Isang Dalagang Hinahangaan Sa silong ng buwan, sa ilaw ng tala, May isang diwata, marilag, payapa. Himbing ng hangin sa kanyang pisngi, Ay tila himig ng awit na hinihili. Ang kanyang mukha ay parang guhit maestro. Na hindi mo maikukumpara kahit kanino. Ang kanyang ngiti’y parang umaga, Bumibigkas ng awit, puno ng hiwaga. Isang sandali sa kanyang piling, Ay langit na walang hanggang ningning. Ang kanyang mataʼy nakakapangakit, Na tila isang anghel na nagmula sa langit.
-         </div>
-        </div>
-
-        <div class="card song-card">
-            <h2 style="color: var(--main-blue); text-align: center; margin-bottom: 30px;">🎵 Top 10 Songs I Dedicated For You 💙</h2>
-            <p style="text-align: center; color: #64748b; margin-bottom: 35px; font-style: italic;">Every song reminds me of you ✨</p>
-            <div class="song-list">
-                <div class="song-item">
-                    <div class="song-info">
-                        <span><span class="song-num">#1</span> Arrowmance - Rob Deniel</span>
-                    </div>
-                    <iframe src="https://open.spotify.com/embed/track/7hh6oTg0HAnNa4u1MQUxhq?utm_source=generator"></iframe>
-                </div>
-
-                <div class="song-item">
-                    <div class="song-info">
-                        <span><span class="song-num">#2</span> Paninindigan Kita - Ben&Ben</span>
-                    </div>
-                    <iframe src="https://open.spotify.com/embed/track/5d9Rka4T0szdC1MobhtXrV?utm_source=generator"></iframe>
-                </div>
-
-                <div class="song-item">
-                    <div class="song-info">
-                        <span><span class="song-num">#3</span> Dalangin - Earl Agustin 🎶</span>
-                    </div>
-                    <iframe src="https://open.spotify.com/embed/track/2cIxxsxXNvOXNFVvDJpF3x?utm_source=generator"></iframe>
-                </div>
-
-                <div class="song-item">
-                    <div class="song-info">
-                        <span><span class="song-num">#4</span> Ang Pag-ibig - Rob Deniel</span>
-                    </div>
-                    <iframe src="https://open.spotify.com/embed/track/639Wg7NFfgbwjSwDphqgvz?utm_source=generator"></iframe>
-                </div>
-
-                <div class="song-item">
-                    <div class="song-info">
-                        <span><span class="song-num">#5</span> Distansya - Rob Deniel & Janine</span>
-                    </div>
-                    <iframe src="https://open.spotify.com/embed/track/5ckv9XlKXJN6JccRJFjfyv?utm_source=generator"></iframe>
-                </div>
-
-                <div class="song-item">
-                    <div class="song-info">
-                        <span><span class="song-num">#6</span> Puso - Rob Deniel</span>
-                    </div>
-                    <iframe src="https://open.spotify.com/embed/track/23GZMUl9aJvSmb2QpBS55j?utm_source=generator"></iframe>
-                </div>
-
-                <div class="song-item">
-                    <div class="song-info">
-                        <span><span class="song-num">#7</span> Buwan - Juan Karlos</span>
-                    </div>
-                    <iframe src="https://open.spotify.com/embed/track/5f9808hpiCpuNyqqdXmpF2?utm_source=generator"></iframe>
-                </div>
-
-                <div class="song-item">
-                    <div class="song-info">
-                        <span><span class="song-num">#8</span> Ulap - Rob Deniel</span>
-                    </div>
-                    <iframe src="https://open.spotify.com/embed/track/0yBycfuTYOoDrvfP5wY2Ux?utm_source=generator"></iframe>
-                </div>
-
-                <div class="song-item">
-                    <div class="song-info">
-                        <span><span class="song-num">#9</span> I Like Me Better - Lauv</span>
-                    </div>
-                    <iframe src="https://open.spotify.com/embed/track/1jXfVzMk8cSbvAXMML4Y4f?utm_source=generator"></iframe>
-                </div>
-
-                <div class="song-item">
-                    <div class="song-info">
-                        <span><span class="song-num">#10</span> ILYSB - LANY</span>
-                    </div>
-                    <iframe src="https://open.spotify.com/embed/track/2btKtacOXuMtC9WjcNRvAA?utm_source=generator"></iframe>
-                </div>
-            </div>
-        </div>
-
-        <div class="closing">
-            <p>You are my greatest dream, my inspiration, and my love.</p>
-            <div class="always-here">I'm always here.</div>
-            <p>~~~~~~~~~~~</p>
-            <p>With my whole heart,</p>
-            <h2 style="color: var(--main-blue)">💙 Adrian 💛</h2>
-        </div>
-    </div>
-
-    <script>
-        // Create twinkling stars
-        function createStars() {
-            const starsContainer = document.getElementById('starsContainer');
-            const starCount = 50;
-            
-            for (let i = 0; i < starCount; i++) {
-                const star = document.createElement('div');
-                star.className = 'star';
-                star.style.left = Math.random() * 100 + '%';
-                star.style.top = Math.random() * 100 + '%';
-                star.style.animationDelay = Math.random() * 3 + 's';
-                starsContainer.appendChild(star);
-            }
-        }
-
-        // Create background bouquet
-        function createBackgroundBouquet() {
-            const bouquetBg = document.getElementById('bouquetBackground');
-            const flowerTypes = ['🌷', '🌹', '🌺', '💐', '🌸', '🌻'];
-            const flowerCount = 35;
-
-            for (let i = 0; i < flowerCount; i++) {
-                const flower = document.createElement('div');
-                flower.className = 'background-flower';
-                flower.innerHTML = flowerTypes[Math.floor(Math.random() * flowerTypes.length)];
-                flower.style.left = Math.random() * 100 + '%';
-                flower.style.top = Math.random() * 100 + '%';
-                flower.style.animationDelay = (Math.random() * 8) + 's';
-                flower.style.fontSize = (Math.random() * 1.5 + 2) + 'em';
-                bouquetBg.appendChild(flower);
-            }
-        }
-
-        // Create flower animation after envelope opens
-        function createFlowerAnimation() {
-            const flowersContainer = document.getElementById('flowersContainer');
-            const flowerTypes = ['🌷', '🌹'];
-            const flowerCount = 20;
-
-            for (let i = 0; i < flowerCount; i++) {
-                const flower = document.createElement('div');
-                flower.className = 'flower';
-                flower.innerHTML = flowerTypes[Math.floor(Math.random() * flowerTypes.length)];
-                flower.style.left = Math.random() * 100 + '%';
-                flower.style.animationDelay = (Math.random() * 1.5) + 's';
-                flowersContainer.appendChild(flower);
-            }
-        }
-
-        // Create explosive flower burst
-        function createFlowerBurst(x, y) {
-            const flowerTypes = ['🌷', '🌹', '🌺', '💐', '🌸', '🌻'];
-            const burstCount = 30;
-
-            for (let i = 0; i < burstCount; i++) {
-                const burst = document.createElement('div');
-                burst.className = 'burst-flower';
-                burst.innerHTML = flowerTypes[Math.floor(Math.random() * flowerTypes.length)];
-                
-                const angle = (Math.PI * 2 * i) / burstCount;
-                const distance = 200 + Math.random() * 100;
-                const tx = Math.cos(angle) * distance;
-                const ty = Math.sin(angle) * distance;
-                
-                burst.style.left = x + 'px';
-                burst.style.top = y + 'px';
-                burst.style.setProperty('--tx', tx + 'px');
-                burst.style.setProperty('--ty', ty + 'px');
-                burst.style.fontSize = (Math.random() * 1.5 + 1.5) + 'em';
-                
-                document.body.appendChild(burst);
-                
-                setTimeout(() => burst.remove(), 2000);
-            }
-        }
-
-        // Click anywhere to create flower burst
-        document.addEventListener('click', (e) => {
-            if (e.target.closest('.envelope-container') || e.target.closest('.container')) {
-                return;
-            }
-            createFlowerBurst(e.clientX, e.clientY);
-        });
-
-        // Envelope click handler
-        const envelope = document.getElementById('envelope');
-        const container = document.getElementById('container');
-        const flowersContainer = document.getElementById('flowersContainer');
-        const envelopeContainer = document.getElementById('envelopeContainer');
-        let opened = false;
-
-        envelope.addEventListener('click', () => {
-            if (!opened) {
-                opened = true;
-                envelope.classList.add('opened');
-                
-                flowersContainer.classList.add('show');
-                createFlowerAnimation();
-                
-                setTimeout(() => {
-                    envelopeContainer.classList.add('hidden');
-                    container.classList.add('show');
-                }, 800);
-
-                setTimeout(() => {
-                    flowersContainer.classList.remove('show');
-                }, 5000);
-            }
-        });
-
-        // Initialize on page load
-        document.addEventListener('DOMContentLoaded', () => {
-            createStars();
-            createBackgroundBouquet();
-        });
-    </script>
- 
+Ika ing mamye tula king pusu ku,
+Ika ing pangarap ning biye ku.</div></article>
+    </section>
+    <section id="letters" aria-labelledby="letters-heading"><h2 class="section-title" id="letters-heading">💌 Letters</h2>
+      <article class="card letter-card"><div class="meta">Letter #1 · November 7, 2024</div><h3>My first letter I sent in Sendthesong</h3><div class="letter-text">Hello Ganda, just want to say na you're so pretty and take a rest po! Sana no more hairfall.💐</div></article>
+      <article class="card letter-card"><div class="meta">Letter #2 · November 13, 2024</div><h3>My second letter I sent in Sendthesong</h3><div class="letter-text">Idk kung nakilala mo na 'ko sa arrowmance na una kong sinubmit here but I just want to say na pagaling ka if ever man na may results na yung check-up mo. Always take yourself.</div></article>
+      <article class="card letter-card"><div class="meta">Letter #3 · December 31, 2024</div><h3>My New Year greeting</h3><div class="letter-text">Hi, Happy New Year, Ganda. I hope you are doing well this year and I'm praying for your health. Hope you enjoy 2025. Fly high, future Eagle Scout!</div></article>
+      <article class="card letter-card"><div class="meta">Letter #4 · January 18, 2025</div><h3>My first letter I sent in Sendthesong 2025</h3><div class="letter-text">Hi, Future Eagle Scout! I hope you heal from your current situation and I'll pray na mag Eagle ka. I know you know who I am. I'm always here for you.</div></article>
+      <article class="card letter-card"><div class="meta">Letter #5 · January 19, 2025</div><h3>My second letter I sent in Sendthesong 2025</h3><div class="letter-text">Hi, how are you? I hope you are doing well rn. If you have a problem and gusto mong mag-open, you can chat me anytime. I'm always here for you.</div></article>
+      <article class="card letter-card"><div class="meta">Letter #6 · January 25, 2025</div><h3>My third letter I sent in Sendthesong 2025</h3><div class="letter-text">Hi, Malagu, I know you're struggling rn. I just wanted to say na huwag ka masyadong ma-stress and always remember na I'm always here for you. Just keep going.</div></article>
+      <article class="card letter-card"><div class="meta">Letter #7 · January 25, 2025</div><h3>My fourth letter I sent in Sendthesong 2025</h3><div class="letter-text">Hi, Future Eagle & FA, ingat ka r'yan. I'm still praying for your safety & health. ✈️🦅💘</div></article>
+      <article class="card letter-card"><div class="meta">Letter #8 · January 27, 2025</div><h3>I'm asking a pic for an edit but sadly di natuloy</h3><div class="letter-text">Hi, malagu! Send pic para makapagedit ako 😊 #MasipagMagEditBastaIkaw</div></article>
+      <article class="card letter-card"><div class="meta">Letter #9 · January 28, 2025</div><h3>My fifth letter I sent in Sendthesong</h3><div class="letter-text">Hi Nhamy, how's your day? Ik na you've been struggling but I'm here for you. You can chat me or call me. 😊✈️🦅💐</div></article>
+      <article class="card letter-card"><div class="meta">Letter #10 · January 28, 2025</div><h3>My sixth letter I sent in Sendthesong</h3><div class="letter-text">If you have problems we can talk about it. You're the only one na nakikita ko na mala guhit maestro ang angking ganda at maka mala anghel na mga mata. Padayon, Future Eagle Scout!</div></article>
+      <article class="card letter-card"><div class="meta">Letter #11 · January 29, 2025</div><h3>My seventh letter I sent in Sendthesong</h3><div class="letter-text">Hello, I saw your notes, is there anything wrong ba? Eheh we can talk about it naman. I know you're not gonna reply my chats, that's why I'm still using this.</div></article>
+      <article class="card letter-card"><div class="meta">Letter #12 · February 2, 2025</div><h3>My eighth letter I sent in Sendthesong</h3><div class="letter-text">Hi, how r u?</div></article>
+      <article class="card letter-card"><div class="meta">Letter #13 · February 7, 2025</div><h3>My ninth letter I sent in Sendthesong</h3><div class="letter-text">Gaya nga ng sabi ko hindi ko titigilan 'to kahit na kilala mo na 'ko. How's your day? Just a little reminder na you're so gorgeous. I'm always here for you.</div></article>
+      <p class="empty hidden" id="noResults" role="status">No letters matched your search. Try another word.</p>
+    </section>
+    <section id="songs" aria-labelledby="songs-heading"><h2 class="section-title" id="songs-heading">🎵 Songs I Dedicated For You 💙</h2><ul class="song-list">
+      <li><b>#1 Arrowmance — Rob Deniel</b><iframe title="Arrowmance by Rob Deniel" loading="lazy" src="https://open.spotify.com/embed/track/7hh6oTg0HAnNa4u1MQUxhq?utm_source=generator"></iframe></li>
+      <li><b>#2 Paninindigan Kita — Ben&amp;Ben</b><iframe title="Paninindigan Kita by Ben and Ben" loading="lazy" src="https://open.spotify.com/embed/track/5d9Rka4T0szdC1MobhtXrV?utm_source=generator"></iframe></li>
+      <li><b>#3 Dalangin — Earl Agustin</b><iframe title="Dalangin by Earl Agustin" loading="lazy" src="https://open.spotify.com/embed/track/2cIxxsxXNvOXNFVvDJpF3x?utm_source=generator"></iframe></li>
+      <li><b>#4 Ang Pag-ibig — Rob Deniel</b><iframe title="Ang Pag-ibig by Rob Deniel" loading="lazy" src="https://open.spotify.com/embed/track/639Wg7NFfgbwjSwDphqgvz?utm_source=generator"></iframe></li>
+      <li><b>#5 Distansya — Rob Deniel &amp; Janine</b><iframe title="Distansya by Rob Deniel and Janine" loading="lazy" src="https://open.spotify.com/embed/track/5ckv9XlKXJN6JccRJFjfyv?utm_source=generator"></iframe></li>
+      <li><b>#6 Puso — Rob Deniel</b><iframe title="Puso by Rob Deniel" loading="lazy" src="https://open.spotify.com/embed/track/23GZMUl9aJvSmb2QpBS55j?utm_source=generator"></iframe></li>
+      <li><b>#7 Buwan — Juan Karlos</b><iframe title="Buwan by Juan Karlos" loading="lazy" src="https://open.spotify.com/embed/track/5f9808hpiCpuNyqqdXmpF2?utm_source=generator"></iframe></li>
+      <li><b>#8 Ulap — Rob Deniel</b><iframe title="Ulap by Rob Deniel" loading="lazy" src="https://open.spotify.com/embed/track/0yBycfuTYOoDrvfP5wY2Ux?utm_source=generator"></iframe></li>
+      <li><b>#9 I Like Me Better — Lauv</b><iframe title="I Like Me Better by Lauv" loading="lazy" src="https://open.spotify.com/embed/track/1jXfVzMk8cSbvAXMML4Y4f?utm_source=generator"></iframe></li>
+      <li><b>#10 ILYSB — LANY</b><iframe title="ILYSB by LANY" loading="lazy" src="https://open.spotify.com/embed/track/2btKtacOXuMtC9WjcNRvAA?utm_source=generator"></iframe></li>
+    </ul></section>
+    <section id="comments" aria-labelledby="comments-heading"><h2 id="comments-heading">💬 Leave a comment</h2><p class="comment-note">Comments are posted as <b>Nhamy</b>. This static page saves comments only in this browser; visitors on other devices won't see them unless a shared comment service is connected.</p>
+      <form class="comment-form" id="commentForm"><label for="commentText">Your comment</label><textarea id="commentText" maxlength="1000" required placeholder="Write something kind…"></textarea><button class="button" type="submit">Post comment as Nhamy</button></form><div id="commentList" aria-live="polite"></div>
+    </section>
+    <footer class="closing"><p>You are my greatest dream, my inspiration, and my love.</p><strong>I'm always here.</strong><p>With my whole heart,</p><b>💙 Adrian 💛</b></footer>
+  </main>
+  <script>
+    // Search all visible letter text, including titles and dates; matching is case-insensitive.
+    const searchInput=document.getElementById('letterSearch');
+    const letterCards=[...document.querySelectorAll('.letter-card')];
+    const noResults=document.getElementById('noResults');
+    function filterLetters(){const query=searchInput.value.trim().toLocaleLowerCase();let shown=0;letterCards.forEach(card=>{const matches=card.textContent.toLocaleLowerCase().includes(query);card.classList.toggle('hidden',!matches);if(matches)shown++;});noResults.classList.toggle('hidden',shown!==0);}
+    document.getElementById('searchForm').addEventListener('submit',event=>{event.preventDefault();filterLetters();document.getElementById('letters').scrollIntoView({behavior:'smooth'});});
+    searchInput.addEventListener('input',filterLetters);
+    // Local browser storage is intentionally used only as a demo; it is not shared across visitors.
+    const storageKey='myMovesNhamyComments';
+    const commentList=document.getElementById('commentList');
+    function renderComments(){let comments=[];try{comments=JSON.parse(localStorage.getItem(storageKey)||'[]');if(!Array.isArray(comments))comments=[];}catch{comments=[];}commentList.replaceChildren();if(!comments.length){const empty=document.createElement('p');empty.className='empty';empty.textContent='No comments yet — be the first to leave one!';commentList.append(empty);return;}comments.forEach(item=>{const article=document.createElement('article');article.className='comment';const author=document.createElement('strong');author.textContent='Nhamy';const text=document.createElement('p');text.textContent=item.text;const time=document.createElement('small');time.textContent=item.date;article.append(author,text,time);commentList.append(article);});}
+    document.getElementById('commentForm').addEventListener('submit',event=>{event.preventDefault();const field=document.getElementById('commentText');const text=field.value.trim();if(!text)return;let comments=[];try{comments=JSON.parse(localStorage.getItem(storageKey)||'[]');if(!Array.isArray(comments))comments=[];}catch{comments=[];}comments.unshift({text,date:new Date().toLocaleString()});try{localStorage.setItem(storageKey,JSON.stringify(comments));}catch{alert('Could not save your comment in this browser.');return;}field.value='';renderComments();});
+    renderComments();
+  </script>
 </body>
 </html>
