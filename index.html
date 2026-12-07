@@ -5,28 +5,33 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#e3f2fd">
   <title>For You, Jo 💙</title>
-  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Montserrat:wght@300;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Montserrat:wght@300;500;700&family=Great+Vibes&display=swap" rel="stylesheet">
   <style>
     :root{--blue:#0754a0;--yellow:#ffde59;--soft:#eaf5ff;--ink:#243449;--white:#fff}
-    *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:95px}body{margin:0;background:var(--soft);color:var(--ink);font:16px/1.7 Montserrat,Arial,sans-serif}
-    .topbar{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.96);box-shadow:0 3px 16px #16395b20;border-bottom:3px solid var(--yellow)}
+    *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:95px}body{margin:0;background:var(--soft);color:var(--ink);font:16px/1.7 Montserrat,Arial,sans-serif;overflow-x:hidden}
+    .topbar{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.96);box-shadow:0 3px 16px #16395b20;border-bottom:3px solid var(--yellow)}
     .nav-wrap{max-width:1050px;margin:auto;padding:12px 20px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}.brand{font-weight:700;color:var(--blue);text-decoration:none;font-size:1.15rem;white-space:nowrap}.nav-links{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.nav-links a{color:var(--blue);text-decoration:none;font-weight:700;padding:7px 12px;border-radius:20px}.nav-links a:hover,.nav-links a:focus{background:var(--soft)}
-    .search{margin-left:auto;display:flex;gap:6px;min-width:min(100%,260px)}.search input{width:100%;padding:10px 13px;border:1px solid #b7cde0;border-radius:22px;font:inherit}.search button,.button{border:0;border-radius:22px;background:var(--blue);color:white;padding:10px 16px;font:inherit;font-weight:700;cursor:pointer}.search button:hover,.button:hover{background:#063b70}
-    main{max-width:900px;margin:auto;padding:22px 20px 60px}.hero{text-align:center;padding:56px 18px 34px}.hero h1{font-size:clamp(2rem,6vw,3rem);color:var(--blue);margin:0 0 8px}.hero p{margin:0;color:#586b7c}.section-title{text-align:center;color:var(--blue);margin:46px 0 20px}.card{background:var(--white);border:2px solid var(--yellow);border-radius:20px;padding:26px;margin:18px 0;box-shadow:7px 7px 0 #0754a018}.card h3{margin:5px 0 12px;color:var(--blue)}.meta{font-size:.82rem;color:#687b8d;text-transform:uppercase;letter-spacing:.04em}.poem-text,.letter-text{white-space:pre-line}.poem-text{font:1.2rem/1.8 'Dancing Script',cursive}.song-list{list-style:none;padding:0;display:grid;gap:12px}.song-list li{background:#f5f9ff;border-left:5px solid var(--yellow);border-radius:10px;padding:14px}.song-list iframe{display:block;width:100%;height:80px;border:0;border-radius:9px;margin-top:8px}
-    #comments{background:#fff;border-radius:20px;padding:26px;border:2px solid var(--yellow);margin-top:42px}.comment-note{font-size:.9rem;color:#66798b}.comment-form{display:grid;gap:10px}.comment-form input,.comment-form textarea{padding:12px;border:1px solid #b7cde0;border-radius:10px;font:inherit}.comment-form textarea{min-height:110px;resize:vertical}.comment{border-top:1px solid #e4edf5;padding:13px 0}.comment strong{color:var(--blue)}.empty{text-align:center;color:#687b8d;padding:15px}.hidden{display:none!important}.closing{text-align:center;padding:40px 10px}.closing strong{font:2.5rem 'Dancing Script',cursive;color:var(--blue)}
+    .search{margin-left:auto;display:flex;gap:6px;min-width:min(100%,260px)}.search input{width:100%;padding:10px 13px;border:1px solid #b7cde0;border-radius:22px;font:inherit}.search button,.button{border:0;border-radius:22px;background:var(--blue);color:white;padding:10px 16px;font:inherit;font-weight:700;cursor:pointer}
+    main{max-width:900px;margin:auto;padding:22px 20px 60px;opacity:0;pointer-events:none;transition:opacity .6s}.main-visible{opacity:1!important;pointer-events:auto!important}.hero{text-align:center;padding:56px 18px 34px}.hero h1{font-size:clamp(2rem,6vw,3rem);color:var(--blue);margin:0 0 8px}.hero p{margin:0;color:#586b7c}.section-title{text-align:center;color:var(--blue);margin:46px 0 20px}.card{background:var(--white);border:2px solid var(--yellow);border-radius:20px;padding:26px;margin:18px 0;box-shadow:7px 7px 0 #0754a018}.card h3{margin:5px 0 12px;color:var(--blue)}.meta{font-size:.82rem;color:#687b8d;text-transform:uppercase;letter-spacing:.04em}.poem-text,.letter-text{white-space:pre-line}.poem-text{font:1.2rem/1.8 'Dancing Script',cursive}.song-list{list-style:none;padding:0;display:grid;gap:12px}.song-list li{background:#f5f9ff;border-left:5px solid var(--yellow);border-radius:10px;padding:14px}.song-list iframe{display:block;width:100%;height:80px;border:0;border-radius:9px;margin-top:8px}
+    #comments{background:#fff;border-radius:20px;padding:26px;border:2px solid var(--yellow);margin-top:42px}.comment-note{font-size:.9rem;color:#66798b}.comment-form{display:grid;gap:10px}.comment-form textarea{padding:12px;border:1px solid #b7cde0;border-radius:10px;font:inherit;min-height:110px}.comment{border-top:1px solid #e4edf5;padding:13px 0}.comment strong{color:var(--blue)}.empty{text-align:center;color:#687b8d;padding:15px}.hidden{display:none!important}
+    .closing{text-align:center;padding:40px 10px}.closing strong{font:2.5rem 'Dancing Script',cursive;color:var(--blue)}
+    .intro{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:var(--soft);transition:opacity .6s}.intro.hidden{opacity:0;pointer-events:none}.envelope-wrap{text-align:center;cursor:pointer;animation:float 3s ease-in-out infinite}.envelope{position:relative;width:min(300px,78vw);height:200px;border-radius:10px;background:linear-gradient(135deg,#ffd84f,#f5ad17);box-shadow:0 18px 40px #16395b35}.flap{position:absolute;inset:0 0 auto;height:110px;background:linear-gradient(135deg,#ffe98a,#ffc94a);clip-path:polygon(0 0,50% 100%,100% 0);transform-origin:top;transition:transform .8s}.envelope.open .flap{transform:rotateX(180deg)}.envelope-letter{position:absolute;left:10%;top:12%;width:80%;height:75%;border-radius:6px;background:white;display:grid;place-items:center;opacity:0;transition:.8s}.envelope.open .envelope-letter{transform:translateY(-85px);opacity:1}.hint{margin-top:34px;color:var(--blue);font-weight:700}.heart{font-size:2.8rem}@keyframes float{50%{transform:translateY(-14px)}}
+    mark{background:var(--yellow);padding:0 2px;border-radius:3px}.search-status{max-width:900px;margin:0 auto 10px;text-align:center;color:#4f6680;font-size:.9rem}
     @media(max-width:650px){.nav-wrap{gap:7px}.search{order:3;flex-basis:100%;margin-left:0}.nav-links{gap:0}.nav-links a{padding:7px 9px}.card,#comments{padding:20px}}
   </style>
 </head>
 <body>
+  <div class="intro" id="intro" role="button" tabindex="0" aria-label="Open envelope"><div class="envelope-wrap"><div class="envelope" id="envelope"><div class="flap"></div><div class="envelope-letter"><span class="heart">💌</span></div></div><div class="hint">Click to Open</div></div></div>
   <nav class="topbar" aria-label="Main navigation"><div class="nav-wrap">
     <a class="brand" href="#home">💙 For You, Jo 💛</a>
     <div class="nav-links"><a href="#poems">Poems</a><a href="#letters">Letters</a><a href="#songs">Songs</a><a href="#comments">Comments</a></div>
-    <form class="search" id="searchForm" role="search"><label class="hidden" for="letterSearch">Search letters</label><input id="letterSearch" type="search" placeholder="Search words in letters…" autocomplete="off"><button type="submit">Search</button></form>
+    <form class="search" id="searchForm" role="search"><label class="hidden" for="letterSearch">Search letters</label><input id="letterSearch" type="search" placeholder="Search every word in letters…" autocomplete="off"><button type="submit">Search</button></form>
   </div></nav>
   <main id="home">
     <header class="hero"><h1>💙 How I started my moves 💛</h1><p>Written with all my heart</p></header>
+    <p class="search-status hidden" id="searchStatus" role="status"></p>
     <section id="poems" aria-labelledby="poems-heading"><h2 class="section-title" id="poems-heading">🌷 Poems</h2>
-      <article class="card"><div class="meta">Poem #1</div><h3>Sa Isang Dalagang Hinahangaan</h3><div class="poem-text">Sa silong ng buwan, sa ilaw ng tala,
+      <article class="card searchable"><div class="meta">Poem #1</div><h3>Sa Isang Dalagang Hinahangaan</h3><div class="poem-text">Sa silong ng buwan, sa ilaw ng tala,
 May isang diwata, marilag, payapa.
 Himbing ng hangin sa kanyang pisngi,
 Ay tila himig ng awit na hinihili.
@@ -40,7 +45,7 @@ Ay langit na walang hanggang ningning.
 
 Ang kanyang mata’y nakakapangakit,
 Na tila isang anghel na nagmula sa langit.</div></article>
-      <article class="card"><div class="meta">Poem #2</div><h3>Kung paano kita nakikita</h3><div class="poem-text">Karing sablang aslag a manibat banua,
+      <article class="card searchable"><div class="meta">Poem #2</div><h3>Kung paano kita nakikita</h3><div class="poem-text">Karing sablang aslag a manibat banua,
 Ika ing matang maki-lagablab a tula.
 King aslag ning aldo, ika ing kakung sala.
 King yatu at banua, ala nang aliwa.
@@ -62,20 +67,20 @@ Ika ing mamye tula king pusu ku,
 Ika ing pangarap ning biye ku.</div></article>
     </section>
     <section id="letters" aria-labelledby="letters-heading"><h2 class="section-title" id="letters-heading">💌 Letters</h2>
-      <article class="card letter-card"><div class="meta">Letter #1 · November 7, 2024</div><h3>My first letter I sent in Sendthesong</h3><div class="letter-text">Hello Ganda, just want to say na you're so pretty and take a rest po! Sana no more hairfall.💐</div></article>
-      <article class="card letter-card"><div class="meta">Letter #2 · November 13, 2024</div><h3>My second letter I sent in Sendthesong</h3><div class="letter-text">Idk kung nakilala mo na 'ko sa arrowmance na una kong sinubmit here but I just want to say na pagaling ka if ever man na may results na yung check-up mo. Always take yourself.</div></article>
-      <article class="card letter-card"><div class="meta">Letter #3 · December 31, 2024</div><h3>My New Year greeting</h3><div class="letter-text">Hi, Happy New Year, Ganda. I hope you are doing well this year and I'm praying for your health. Hope you enjoy 2025. Fly high, future Eagle Scout!</div></article>
-      <article class="card letter-card"><div class="meta">Letter #4 · January 18, 2025</div><h3>My first letter I sent in Sendthesong 2025</h3><div class="letter-text">Hi, Future Eagle Scout! I hope you heal from your current situation and I'll pray na mag Eagle ka. I know you know who I am. I'm always here for you.</div></article>
-      <article class="card letter-card"><div class="meta">Letter #5 · January 19, 2025</div><h3>My second letter I sent in Sendthesong 2025</h3><div class="letter-text">Hi, how are you? I hope you are doing well rn. If you have a problem and gusto mong mag-open, you can chat me anytime. I'm always here for you.</div></article>
-      <article class="card letter-card"><div class="meta">Letter #6 · January 25, 2025</div><h3>My third letter I sent in Sendthesong 2025</h3><div class="letter-text">Hi, Malagu, I know you're struggling rn. I just wanted to say na huwag ka masyadong ma-stress and always remember na I'm always here for you. Just keep going.</div></article>
-      <article class="card letter-card"><div class="meta">Letter #7 · January 25, 2025</div><h3>My fourth letter I sent in Sendthesong 2025</h3><div class="letter-text">Hi, Future Eagle & FA, ingat ka r'yan. I'm still praying for your safety & health. ✈️🦅💘</div></article>
-      <article class="card letter-card"><div class="meta">Letter #8 · January 27, 2025</div><h3>I'm asking a pic for an edit but sadly di natuloy</h3><div class="letter-text">Hi, malagu! Send pic para makapagedit ako 😊 #MasipagMagEditBastaIkaw</div></article>
-      <article class="card letter-card"><div class="meta">Letter #9 · January 28, 2025</div><h3>My fifth letter I sent in Sendthesong</h3><div class="letter-text">Hi Nhamy, how's your day? Ik na you've been struggling but I'm here for you. You can chat me or call me. 😊✈️🦅💐</div></article>
-      <article class="card letter-card"><div class="meta">Letter #10 · January 28, 2025</div><h3>My sixth letter I sent in Sendthesong</h3><div class="letter-text">If you have problems we can talk about it. You're the only one na nakikita ko na mala guhit maestro ang angking ganda at maka mala anghel na mga mata. Padayon, Future Eagle Scout!</div></article>
-      <article class="card letter-card"><div class="meta">Letter #11 · January 29, 2025</div><h3>My seventh letter I sent in Sendthesong</h3><div class="letter-text">Hello, I saw your notes, is there anything wrong ba? Eheh we can talk about it naman. I know you're not gonna reply my chats, that's why I'm still using this.</div></article>
-      <article class="card letter-card"><div class="meta">Letter #12 · February 2, 2025</div><h3>My eighth letter I sent in Sendthesong</h3><div class="letter-text">Hi, how r u?</div></article>
-      <article class="card letter-card"><div class="meta">Letter #13 · February 7, 2025</div><h3>My ninth letter I sent in Sendthesong</h3><div class="letter-text">Gaya nga ng sabi ko hindi ko titigilan 'to kahit na kilala mo na 'ko. How's your day? Just a little reminder na you're so gorgeous. I'm always here for you.</div></article>
-      <p class="empty hidden" id="noResults" role="status">No letters matched your search. Try another word.</p>
+      <article class="card letter-card searchable"><div class="meta">Letter #1 · November 7, 2024</div><h3>My first letter I sent in Sendthesong</h3><div class="letter-text">Hello Ganda, just want to say na you're so pretty and take a rest po! Sana no more hairfall.💐</div></article>
+      <article class="card letter-card searchable"><div class="meta">Letter #2 · November 13, 2024</div><h3>My second letter I sent in Sendthesong</h3><div class="letter-text">Idk kung nakilala mo na 'ko sa arrowmance na una kong sinubmit here but I just want to say na pagaling ka if ever man na may results na yung check-up mo. Always take yourself.</div></article>
+      <article class="card letter-card searchable"><div class="meta">Letter #3 · December 31, 2024</div><h3>My New Year greeting</h3><div class="letter-text">Hi, Happy New Year, Ganda. I hope you are doing well this year and I'm praying for your health. Hope you enjoy 2025. Fly high, future Eagle Scout!</div></article>
+      <article class="card letter-card searchable"><div class="meta">Letter #4 · January 18, 2025</div><h3>My first letter I sent in Sendthesong 2025</h3><div class="letter-text">Hi, Future Eagle Scout! I hope you heal from your current situation and I'll pray na mag Eagle ka. I know you know who I am. I'm always here for you.</div></article>
+      <article class="card letter-card searchable"><div class="meta">Letter #5 · January 19, 2025</div><h3>My second letter I sent in Sendthesong 2025</h3><div class="letter-text">Hi, how are you? I hope you are doing well rn. If you have a problem and gusto mong mag-open, you can chat me anytime. I'm always here for you.</div></article>
+      <article class="card letter-card searchable"><div class="meta">Letter #6 · January 25, 2025</div><h3>My third letter I sent in Sendthesong 2025</h3><div class="letter-text">Hi, Malagu, I know you're struggling rn. I just wanted to say na huwag ka masyadong ma-stress and always remember na I'm always here for you. Just keep going.</div></article>
+      <article class="card letter-card searchable"><div class="meta">Letter #7 · January 25, 2025</div><h3>My fourth letter I sent in Sendthesong 2025</h3><div class="letter-text">Hi, Future Eagle & FA, ingat ka r'yan. I'm still praying for your safety & health. ✈️🦅💘</div></article>
+      <article class="card letter-card searchable"><div class="meta">Letter #8 · January 27, 2025</div><h3>I'm asking a pic for an edit but sadly di natuloy</h3><div class="letter-text">Hi, malagu! Send pic para makapagedit ako 😊 #MasipagMagEditBastaIkaw</div></article>
+      <article class="card letter-card searchable"><div class="meta">Letter #9 · January 28, 2025</div><h3>My fifth letter I sent in Sendthesong</h3><div class="letter-text">Hi Nhamy, how's your day? Ik na you've been struggling but I'm here for you. You can chat me or call me. 😊✈️🦅💐</div></article>
+      <article class="card letter-card searchable"><div class="meta">Letter #10 · January 28, 2025</div><h3>My sixth letter I sent in Sendthesong</h3><div class="letter-text">If you have problems we can talk about it. You're the only one na nakikita ko na mala guhit maestro ang angking ganda at maka mala anghel na mga mata. Padayon, Future Eagle Scout!</div></article>
+      <article class="card letter-card searchable"><div class="meta">Letter #11 · January 29, 2025</div><h3>My seventh letter I sent in Sendthesong</h3><div class="letter-text">Hello, I saw your notes, is there anything wrong ba? Eheh we can talk about it naman. I know you're not gonna reply my chats, that's why I'm still using this.</div></article>
+      <article class="card letter-card searchable"><div class="meta">Letter #12 · February 2, 2025</div><h3>My eighth letter I sent in Sendthesong</h3><div class="letter-text">Hi, how r u?</div></article>
+      <article class="card letter-card searchable"><div class="meta">Letter #13 · February 7, 2025</div><h3>My ninth letter I sent in Sendthesong</h3><div class="letter-text">Gaya nga ng sabi ko hindi ko titigilan 'to kahit na kilala mo na 'ko. How's your day? Just a little reminder na you're so gorgeous. I'm always here for you.</div></article>
+      <p class="empty hidden" id="noResults" role="status">No letters matched your search. Try another word or date.</p>
     </section>
     <section id="songs" aria-labelledby="songs-heading"><h2 class="section-title" id="songs-heading">🎵 Songs I Dedicated For You 💙</h2><ul class="song-list">
       <li><b>#1 Arrowmance — Rob Deniel</b><iframe title="Arrowmance by Rob Deniel" loading="lazy" src="https://open.spotify.com/embed/track/7hh6oTg0HAnNa4u1MQUxhq?utm_source=generator"></iframe></li>
@@ -89,25 +94,28 @@ Ika ing pangarap ning biye ku.</div></article>
       <li><b>#9 I Like Me Better — Lauv</b><iframe title="I Like Me Better by Lauv" loading="lazy" src="https://open.spotify.com/embed/track/1jXfVzMk8cSbvAXMML4Y4f?utm_source=generator"></iframe></li>
       <li><b>#10 ILYSB — LANY</b><iframe title="ILYSB by LANY" loading="lazy" src="https://open.spotify.com/embed/track/2btKtacOXuMtC9WjcNRvAA?utm_source=generator"></iframe></li>
     </ul></section>
-    <section id="comments" aria-labelledby="comments-heading"><h2 id="comments-heading">💬 Leave a comment</h2><p class="comment-note">Comments are posted as <b>Nhamy</b>. This static page saves comments only in this browser; visitors on other devices won't see them unless a shared comment service is connected.</p>
-      <form class="comment-form" id="commentForm"><label for="commentText">Your comment</label><textarea id="commentText" maxlength="1000" required placeholder="Write something kind…"></textarea><button class="button" type="submit">Post comment as Nhamy</button></form><div id="commentList" aria-live="polite"></div>
-    </section>
+    <section id="comments" aria-labelledby="comments-heading"><h2 id="comments-heading">💬 Leave a comment</h2><p class="comment-note">Comments are posted as <b>Nhamy</b>. Comments are saved in this browser.</p><form class="comment-form" id="commentForm"><textarea id="commentText" maxlength="1000" required placeholder="Write something kind…"></textarea><button class="button" type="submit">Post comment as Nhamy</button></form><div id="commentList" aria-live="polite"></div></section>
     <footer class="closing"><p>You are my greatest dream, my inspiration, and my love.</p><strong>I'm always here.</strong><p>With my whole heart,</p><b>💙 Adrian 💛</b></footer>
   </main>
   <script>
-    // Search all visible letter text, including titles and dates; matching is case-insensitive.
-    const searchInput=document.getElementById('letterSearch');
-    const letterCards=[...document.querySelectorAll('.letter-card')];
-    const noResults=document.getElementById('noResults');
-    function filterLetters(){const query=searchInput.value.trim().toLocaleLowerCase();let shown=0;letterCards.forEach(card=>{const matches=card.textContent.toLocaleLowerCase().includes(query);card.classList.toggle('hidden',!matches);if(matches)shown++;});noResults.classList.toggle('hidden',shown!==0);}
-    document.getElementById('searchForm').addEventListener('submit',event=>{event.preventDefault();filterLetters();document.getElementById('letters').scrollIntoView({behavior:'smooth'});});
+    const intro=document.getElementById('intro'),envelope=document.getElementById('envelope'),main=document.getElementById('home');let opened=false;
+    function openEnvelope(){if(opened)return;opened=true;envelope.classList.add('open');setTimeout(()=>{intro.classList.add('hidden');main.classList.add('main-visible');},650);}
+    intro.addEventListener('click',openEnvelope);intro.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')openEnvelope();});
+
+    const searchInput=document.getElementById('letterSearch'),letterCards=[...document.querySelectorAll('.letter-card')],noResults=document.getElementById('noResults'),searchStatus=document.getElementById('searchStatus');
+    function normalize(text){return text.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();}
+    function filterLetters(){
+      const terms=normalize(searchInput.value).split(/\s+/).filter(Boolean);let shown=0;
+      letterCards.forEach(card=>{const text=normalize(card.textContent);const matches=!terms.length||terms.every(term=>text.includes(term));card.classList.toggle('hidden',!matches);if(matches){shown++;}});
+      noResults.classList.toggle('hidden',shown!==0||terms.length===0);searchStatus.classList.toggle('hidden',terms.length===0);
+      if(terms.length)searchStatus.textContent=shown+' letter'+(shown===1?'':'s')+' found for “'+searchInput.value.trim()+'”';
+    }
+    document.getElementById('searchForm').addEventListener('submit',e=>{e.preventDefault();filterLetters();if(!main.classList.contains('main-visible'))openEnvelope();setTimeout(()=>document.getElementById('letters').scrollIntoView({behavior:'smooth'}),50);});
     searchInput.addEventListener('input',filterLetters);
-    // Local browser storage is intentionally used only as a demo; it is not shared across visitors.
-    const storageKey='myMovesNhamyComments';
-    const commentList=document.getElementById('commentList');
+
+    const storageKey='myMovesNhamyComments',commentList=document.getElementById('commentList');
     function renderComments(){let comments=[];try{comments=JSON.parse(localStorage.getItem(storageKey)||'[]');if(!Array.isArray(comments))comments=[];}catch{comments=[];}commentList.replaceChildren();if(!comments.length){const empty=document.createElement('p');empty.className='empty';empty.textContent='No comments yet — be the first to leave one!';commentList.append(empty);return;}comments.forEach(item=>{const article=document.createElement('article');article.className='comment';const author=document.createElement('strong');author.textContent='Nhamy';const text=document.createElement('p');text.textContent=item.text;const time=document.createElement('small');time.textContent=item.date;article.append(author,text,time);commentList.append(article);});}
-    document.getElementById('commentForm').addEventListener('submit',event=>{event.preventDefault();const field=document.getElementById('commentText');const text=field.value.trim();if(!text)return;let comments=[];try{comments=JSON.parse(localStorage.getItem(storageKey)||'[]');if(!Array.isArray(comments))comments=[];}catch{comments=[];}comments.unshift({text,date:new Date().toLocaleString()});try{localStorage.setItem(storageKey,JSON.stringify(comments));}catch{alert('Could not save your comment in this browser.');return;}field.value='';renderComments();});
-    renderComments();
+    document.getElementById('commentForm').addEventListener('submit',e=>{e.preventEvent?.();e.preventDefault();const field=document.getElementById('commentText'),text=field.value.trim();if(!text)return;let comments=[];try{comments=JSON.parse(localStorage.getItem(storageKey)||'[]');if(!Array.isArray(comments))comments=[];}catch{comments=[];}comments.unshift({text,date:new Date().toLocaleString()});try{localStorage.setItem(storageKey,JSON.stringify(comments));}catch{return;}field.value='';renderComments();});renderComments();
   </script>
 </body>
 </html>
