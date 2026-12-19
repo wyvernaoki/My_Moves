@@ -1,6 +1,7 @@
 const http = require('node:http');
 const fs = require('node:fs/promises');
 const path = require('node:path');
+const { createLetter, validateLetter } = require('./lib/letters');
 
 const PUBLIC_DIR = __dirname;
 const DATA_FILE = path.join(__dirname, 'data', 'letters.json');
@@ -54,16 +55,6 @@ async function readJson(request) {
   return body ? JSON.parse(body) : {};
 }
 
-function validateLetter(value) {
-  if (!value || typeof value !== 'object') return 'Invalid letter.';
-  if (!['Adrian', 'Nhamy'].includes(value.author)) return 'Choose Adrian or Nhamy.';
-  if (typeof value.title !== 'string' || !value.title.trim()) return 'A letter title is required.';
-  if (typeof value.body !== 'string' || !value.body.trim()) return 'A letter message is required.';
-  if (value.title.trim().length > 120) return 'The title is too long.';
-  if (value.body.trim().length > 5000) return 'The letter is too long.';
-  return null;
-}
-
 async function handleApi(request, response, pathname) {
   if (request.method === 'GET' && pathname === '/api/letters') {
     const letters = await readLetters();
@@ -87,13 +78,7 @@ async function handleApi(request, response, pathname) {
     }
 
     const letters = await readLetters();
-    const letter = {
-      id: `${Date.now()}-${Math.random().toString(36).slice(2, 10)}`,
-      author: value.author,
-      title: value.title.trim(),
-      body: value.body.trim(),
-      createdAt: new Date().toISOString()
-    };
+    const letter = createLetter(value);
     letters.push(letter);
     await writeLetters(letters);
     sendJson(response, 201, { letter });
