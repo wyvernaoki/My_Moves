@@ -64,7 +64,7 @@ Ika ing mamye tula king pusu ku,
 Ika ing pangarap ning biye ku.</div></article>
     </section>
     <section id="letters" aria-labelledby="letters-heading"><h2 class="section-title" id="letters-heading">💌 Letters</h2>
-      <div class="shared-note"><strong>Write a letter:</strong> Choose Adrian or Nhamy, add a title and message. Posted letters will appear here for everyone in real time once Firebase is configured. Until then, posting is disabled—browser-only storage cannot share letters between devices. The author name is a display choice and is not identity-verified.</div>
+      <div class="shared-note"><strong>Write a letter:</strong> Choose Adrian or Nhamy, add a title and message. Posted letters are saved on the shared server. The author name is a display choice and is not identity-verified.</div>
       <article class="card" style="margin-top:18px"><form class="letter-form" id="letterForm"><label for="letterAuthor">Author</label><select id="letterAuthor" required><option value="Adrian">Adrian</option><option value="Nhamy">Nhamy</option></select><label for="letterTitle">Letter title</label><input id="letterTitle" type="text" maxlength="120" required placeholder="Give your letter a title"><label for="letterBody">Your letter</label><textarea id="letterBody" maxlength="5000" required placeholder="Write your letter…"></textarea><button class="button" id="postButton" type="submit" disabled>Loading shared letters…</button><p id="backendStatus" class="shared-note" role="status">Connecting to the shared letters service…</p></form></article>
       <div id="postedLetters" aria-live="polite"></div>
       <article class="card letter-card"><div class="meta">Letter #1 · November 7, 2024 AT 9:58:52 AM PHT</div><h3>My first letter I sent in Sendthesong</h3><div class="letter-text">Hello Ganda, just want to say na you're so pretty and take a rest po! Sana no more hairfall.💐</div></article>
@@ -102,9 +102,59 @@ Ika ing pangarap ning biye ku.</div></article>
     // Draw each burst in the decorative background, never over the text or controls.
     document.addEventListener('click',event=>{if(event.target.closest('input,textarea,select,button,iframe,a,[role="button"]'))return;const flowers=['🌷','🌹','🌸','🌺','💐','🌻'];const count=window.matchMedia('(prefers-reduced-motion: reduce)').matches?6:14;for(let i=0;i<count;i++){const petal=document.createElement('span');petal.className='flower-burst';petal.textContent=flowers[Math.floor(Math.random()*flowers.length)];const angle=2*Math.PI*i/count+Math.random()*.25,distance=45+Math.random()*85;petal.style.setProperty('--x',event.clientX+'px');petal.style.setProperty('--y',event.clientY+'px');petal.style.setProperty('--tx',Math.cos(angle)*distance+'px');petal.style.setProperty('--ty',Math.sin(angle)*distance+'px');petal.style.setProperty('--size',18+Math.random()*18+'px');flowerBackground.append(petal);setTimeout(()=>petal.remove(),1000)}});
     const intro=document.getElementById('intro'),envelope=document.getElementById('envelope'),main=document.getElementById('home');let opened=false;function openEnvelope(){if(opened)return;opened=true;envelope.classList.add('open');setTimeout(()=>{intro.classList.add('hidden');main.classList.add('main-visible')},650)}intro.addEventListener('click',openEnvelope);intro.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openEnvelope()}});
-    // Firebase configuration is needed to enable shared, real-time letters.
-    const firebaseConfig={apiKey:'REPLACE_WITH_FIREBASE_API_KEY',authDomain:'REPLACE_WITH_PROJECT.firebaseapp.com',databaseURL:'https://REPLACE_WITH_DATABASE_URL',projectId:'REPLACE_WITH_PROJECT_ID',appId:'REPLACE_WITH_FIREBASE_APP_ID'};const postButton=document.getElementById('postButton'),backendStatus=document.getElementById('backendStatus');const configured=Object.values(firebaseConfig).every(value=>value&&!value.includes('REPLACE_WITH'));
-    if(!configured){backendStatus.textContent='Shared posting is not connected yet. Add your Firebase project configuration to enable public, real-time letters.';postButton.textContent='Shared letters not configured'}else{import('https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js').then(async appModule=>{const dbModule=await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js'),authModule=await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js');const app=appModule.initializeApp(firebaseConfig),db=dbModule.getDatabase(app),auth=authModule.getAuth(app);await authModule.signInAnonymously(auth);const lettersQuery=dbModule.query(dbModule.ref(db,'letters'),dbModule.orderByChild('createdAt'));dbModule.onValue(lettersQuery,snapshot=>{const root=document.getElementById('postedLetters');root.replaceChildren();snapshot.forEach(child=>{const letter=child.val(),article=document.createElement('article');article.className='card letter-card searchable new-letter';const meta=document.createElement('div');meta.className='meta';meta.textContent='Letter · '+new Intl.DateTimeFormat('en-PH',{timeZone:'Asia/Manila',dateStyle:'long',timeStyle:'medium',hour12:true}).format(new Date(letter.createdAt))+' PHT';const title=document.createElement('h3');title.textContent=letter.title+' — from '+letter.author;const body=document.createElement('div');body.className='letter-text';body.textContent=letter.body;article.append(meta,title,body);root.prepend(article)});backendStatus.textContent='Connected. New letters are shared live with everyone.'},error=>{backendStatus.textContent='Could not load shared letters. Check Firebase database rules and configuration.';console.error(error)});postButton.disabled=false;postButton.textContent='Post letter';document.getElementById('letterForm').addEventListener('submit',async e=>{e.preventDefault();const title=document.getElementById('letterTitle').value.trim(),body=document.getElementById('letterBody').value.trim(),author=document.getElementById('letterAuthor').value;if(!title||!body)return;postButton.disabled=true;try{await dbModule.push(dbModule.ref(db,'letters'),{author,title,body,createdAt:Date.now()});document.getElementById('letterTitle').value='';document.getElementById('letterBody').value='';backendStatus.textContent='Your letter was posted and is now shared with everyone.'}catch(error){backendStatus.textContent='Your letter could not be posted. Please try again.';console.error(error)}finally{postButton.disabled=false}})}).catch(error=>{backendStatus.textContent='Firebase could not connect. Check the project configuration and enable Anonymous Authentication.';console.error(error)})}
+    const postButton=document.getElementById('postButton'),backendStatus=document.getElementById('backendStatus');
+    async function loadLetters(){
+      try{
+        const response=await fetch('/api/letters',{headers:{'Accept':'application/json'}});
+        if(!response.ok)throw new Error('Could not load letters');
+        const {letters}=await response.json(),root=document.getElementById('postedLetters');
+        root.replaceChildren();
+        [...letters].sort((a,b)=>new Date(b.createdAt)-new Date(a.createdAt)).forEach(letter=>{
+          const article=document.createElement('article');
+          article.className='card letter-card searchable new-letter';
+          const meta=document.createElement('div');
+          meta.className='meta';
+          meta.textContent='Letter · '+new Intl.DateTimeFormat('en-PH',{timeZone:'Asia/Manila',dateStyle:'long',timeStyle:'medium',hour12:true}).format(new Date(letter.createdAt))+' PHT';
+          const title=document.createElement('h3');
+          title.textContent=letter.title+' — from '+letter.author;
+          const body=document.createElement('div');
+          body.className='letter-text';
+          body.textContent=letter.body;
+          article.append(meta,title,body);
+          root.append(article);
+        });
+        backendStatus.textContent='Connected. Letters are saved on the shared server.';
+        postButton.disabled=false;
+        postButton.textContent='Post letter';
+      }catch(error){
+        backendStatus.textContent='Could not connect to the shared letters server.';
+        postButton.textContent='Letters unavailable';
+        console.error(error);
+      }
+    }
+    document.getElementById('letterForm').addEventListener('submit',async e=>{
+      e.preventDefault();
+      const title=document.getElementById('letterTitle').value.trim();
+      const body=document.getElementById('letterBody').value.trim();
+      const author=document.getElementById('letterAuthor').value;
+      if(!title||!body)return;
+      postButton.disabled=true;
+      postButton.textContent='Posting…';
+      try{
+        const response=await fetch('/api/letters',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({author,title,body})});
+        const result=await response.json();
+        if(!response.ok)throw new Error(result.error||'Could not post letter');
+        document.getElementById('letterTitle').value='';
+        document.getElementById('letterBody').value='';
+        backendStatus.textContent='Your letter was posted and is saved for everyone.';
+        await loadLetters();
+      }catch(error){
+        backendStatus.textContent=error.message||'Your letter could not be posted.';
+        postButton.disabled=false;
+        postButton.textContent='Post letter';
+      }
+    });
+    loadLetters();
   </script>
 </body>
 </html>
